@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Imunossupressores no perioperatório</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: clínico, sóbrio, de consulta rápida no ambulatório.
+   IDEA: a folha de pré-anestesia — uma linha do tempo de cada droga em torno do D0 cirúrgico.
+   PICTURE: régua temporal (−6 meses … D0 … +14 d) com barras de uso, pausa e retorno.
+   COLOUR and TYPE: verde-campo cirúrgico dominante, papel branco, vermelho de alerta; Archivo + Public Sans.
+   LAYOUT: formulário em coluna à esquerda, resultado + relatório à direita; empilha abaixo de 900px. */
+:root{color-scheme:light dark;--bg:light-dark(#f6f8f7,#0d1514);--card:light-dark(#fff,#15201e);--ink:light-dark(#14211f,#e4ece9);--mute:light-dark(#5b6b68,#93a5a1);--line:light-dark(#d9e2df,#2a3a37);--teal:light-dark(#0b6b63,#3cc2b1);--teal-bg:light-dark(#e3f2ef,#123430);--red:light-dark(#c4122f,#ff6b7e);--red-bg:light-dark(#fbe7ea,#3a1820);--amb:light-dark(#a35d00,#f2b14c);--amb-bg:light-dark(#fff1dc,#3a2a12);--field:light-dark(#0b6b63,#0e3b36)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Public Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,"Public Sans",sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.hidden{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#gate{position:fixed;inset:0;z-index:50;background:var(--field);display:grid;place-items:center;padding:20px}
+#gate form{background:var(--card);border-radius:14px;padding:28px;width:min(400px,100%);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+#gate h2{font-size:24px;margin-bottom:6px}
+#gate p{color:var(--mute);margin:0 0 18px;font-size:15px}
+#gate input{width:100%;height:48px;border:1.5px solid var(--line);border-radius:8px;padding:0 14px;font-size:16px;background:var(--bg);letter-spacing:.06em}
+#gate button{margin-top:12px;width:100%;height:48px;border:0;border-radius:8px;background:var(--teal);color:#fff;font-weight:700;cursor:pointer}
+#gerr{color:var(--red);font-size:14px;min-height:20px;margin-top:8px}
+</style>
+<div id="gate">
+  <form id="gform" autocomplete="off">
+    <h2>Acesso restrito</h2>
+    <p>Ferramenta de apoio à decisão para uso médico. Digite a senha de acesso.</p>
+    <label for="gpw" class="hidden">Senha</label>
+    <input id="gpw" type="password" placeholder="Senha" autofocus>
+    <button type="submit">Entrar</button>
+    <div id="gerr" role="alert"></div>
+  </form>
+</div>
+
+<style>
+header{background:var(--field);color:#fff;padding:clamp(22px,3.5vw,40px) max(4vw,16px) clamp(20px,3vw,32px)}
+header .in{max-width:1280px;margin:0 auto;display:flex;gap:24px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap}
+header h1{font-size:clamp(28px,4vw,44px);font-weight:800}
+header p{margin:8px 0 0;max-width:62ch;opacity:.88;font-size:15px}
+header .tag{font-size:13px;border:1px solid rgba(255,255,255,.4);border-radius:99px;padding:5px 12px;white-space:nowrap}
+main{max-width:1280px;margin:0 auto;padding:24px max(4vw,16px) 48px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:24px;align-items:start}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
+.panel+.panel{margin-top:16px}
+.panel h2{font-size:19px;margin-bottom:12px;display:flex;gap:10px;align-items:baseline}
+.panel h2 small{font:500 13px "Public Sans",sans-serif;color:var(--mute)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media(max-width:480px){.row{grid-template-columns:minmax(0,1fr)}}
+.lbl{display:block;font-size:14px;font-weight:600;margin-bottom:5px}
+.inp{width:100%;height:46px;border:1.5px solid var(--line);border-radius:8px;padding:0 12px;background:var(--bg);font-size:16px}
+.field{margin-bottom:14px}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border-radius:8px;cursor:pointer;min-height:44px}
+.chk:hover{background:var(--teal-bg)}
+.chk input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--teal);flex:none}
+.chk span small{display:block;color:var(--mute);font-size:13px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:2px}
+details.grp{border-top:1px solid var(--line);padding:4px 0}
+details.grp summary{cursor:pointer;padding:10px 4px;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:8px;min-height:44px;align-items:center}
+details.grp summary::after{content:"+";font-size:20px;color:var(--teal)}
+details.grp[open] summary::after{content:"−"}
+details.grp summary .n{font-weight:500;font-size:13px;color:var(--teal);margin-left:auto}
+.drug{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:2px 0}
+.drug .chk{flex:1 1 200px}
+.drug select,.drug .dose{height:40px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);padding:0 8px;font-size:15px;max-width:100%;margin-left:40px}
+.drug .dose{width:120px}
+.hint{font-size:13px;color:var(--mute);margin:6px 0 0}
+#surginfo{margin:-4px 0 14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.chips span{font-size:13px;border-radius:99px;padding:3px 10px;background:var(--bg);border:1px solid var(--line);white-space:nowrap}
+.chips .rk1{background:var(--teal-bg);color:var(--teal);border-color:transparent;font-weight:700}
+.chips .rk2{background:var(--amb-bg);color:var(--amb);border-color:transparent;font-weight:700}
+.chips .rk3{background:var(--red-bg);color:var(--red);border-color:transparent;font-weight:700}
+.sexp{font-size:14px;color:var(--mute);margin:0}
+.def{font-size:13px;color:var(--mute);background:var(--bg);border-radius:8px;padding:10px 12px;margin:4px 0 8px}
+</style>
+<header>
+  <div class="in">
+    <div>
+      <h1>Imunossupressores no perioperatório</h1>
+      <p>Quando suspender e quando reintroduzir DMARDs, biológicos, iJAK e glicocorticoides em pacientes reumatológicos — com relatório pronto para o anestesista e o cirurgião.</p>
+    </div>
+    <span class="tag">Base: ACR/AAHKS 2022</span>
+  </div>
+</header>
+
+<main>
+<section>
+  <div class="panel">
+    <h2>Paciente e cirurgia</h2>
+    <div class="row">
+      <div class="field"><label class="lbl" for="age">Idade (anos)</label><input class="inp" id="age" type="number" min="0" max="120" inputmode="numeric" placeholder="ex.: 58"></div>
+      <div class="field"><label class="lbl" for="sdate">Data prevista da cirurgia</label><input class="inp" id="sdate" type="date"></div>
+    </div>
+    <div class="field"><label class="lbl" for="surg">Procedimento</label>
+      <select class="inp" id="surg"></select>
+    </div>
+    <div id="custom" class="row hidden" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr))">
+      <div class="field"><label class="lbl" for="c_porte">Porte</label><select class="inp" id="c_porte"><option value="p">Pequeno</option><option value="m" selected>Médio</option><option value="g">Grande</option></select></div>
+      <div class="field"><label class="lbl" for="c_fer">Ferida</label><select class="inp" id="c_fer"><option value="0">Sem ferida cirúrgica</option><option value="1" selected>Limpa</option><option value="2">Limpa-contaminada</option><option value="3">Contaminada/infectada</option></select></div>
+      <div class="field"><label class="lbl" for="c_imp">Implante</label><select class="inp" id="c_imp"><option value="0">Não</option><option value="1">Sim</option></select></div>
+    </div>
+    <div id="surginfo"></div>
+    <div class="field" style="margin:0"><label class="lbl" for="proc">Descrição do procedimento <span style="font-weight:400;color:var(--mute)">(opcional, entra no relatório)</span></label><input class="inp" id="proc" type="text" placeholder="ex.: artroplastia total de joelho direito"></div>
+  </div>
+
+  <div class="panel">
+    <h2>Doença de base <small>marque todas</small></h2>
+    <div class="grid2" id="dz"></div>
+    <details class="def"><summary style="cursor:pointer;font-weight:600">O que é LES grave (ACR/AAHKS)?</summary>
+      <p style="margin:8px 0 0">Em tratamento atual (indução ou manutenção) por manifestação grave de órgão: nefrite lúpica, LES neuropsiquiátrico, anemia hemolítica grave (Hb &lt; 9,9 g/dL), plaquetas &lt; 50.000, vasculite (exceto cutânea leve) incluindo hemorragia alveolar, miocardite, pneumonite, miosite com fraqueza, enterite, pancreatite, colecistite, hepatite lúpica, enteropatia perdedora de proteína, má absorção, inflamação orbitária, ceratite grave, uveíte posterior/vasculite retiniana, esclerite grave, neurite óptica, NOIA.</p>
+    </details>
+  </div>
+
+  <div class="panel">
+    <h2>Medicações em uso <small id="ndrug">nenhuma marcada</small></h2>
+    <div id="drugs"></div>
+  </div>
+
+  <div class="panel">
+    <h2>Fatores individuais <small>opcional</small></h2>
+    <div id="risk"></div>
+  </div>
+</section>
+
+<style>
+.empty{color:var(--mute);text-align:center;padding:36px 12px}
+.warn{background:var(--amb-bg);color:var(--ink);border-left:4px solid var(--amb);border-radius:8px;padding:10px 14px;font-size:14px;margin-bottom:10px}
+.tl{margin:6px 0 4px}
+.axis{position:relative;height:30px;margin-left:var(--lw);font-size:12px;color:var(--mute)}
+.axis span{position:absolute;bottom:4px;transform:translateX(-50%);white-space:nowrap}
+.axis span.d0{color:var(--red);font-weight:700}
+.tr{display:grid;grid-template-columns:var(--lw) minmax(0,1fr);align-items:center;min-height:30px;--lw:132px}
+.tl{--lw:132px}
+.tr b{font-size:13px;font-weight:600;padding-right:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.track{position:relative;height:14px}
+.track i{position:absolute;top:0;height:14px;border-radius:3px}
+.track .use{background:var(--teal)}
+.track .use.amb{background:var(--amb)}
+.track .gap{background:repeating-linear-gradient(135deg,var(--red-bg) 0 5px,transparent 5px 9px);border:1.5px dashed var(--red)}
+.track .back{background:var(--teal);opacity:.45}
+.track .dot{width:3px;background:var(--ink);border-radius:0}
+.d0line{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--red)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);margin-top:10px}
+.legend i{display:inline-block;width:18px;height:10px;border-radius:2px;margin-right:6px;vertical-align:middle}
+@media(max-width:520px){.tr,.tl{--lw:96px}.axis .opt{display:none}}
+.card{border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-top:10px}
+.card h3{font-size:17px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.card h3 .rg{font:500 13px "Public Sans",sans-serif;color:var(--mute)}
+.pill{font:700 12px "Public Sans",sans-serif;padding:3px 10px;border-radius:99px;white-space:nowrap}
+.pill.m{background:var(--teal-bg);color:var(--teal)}.pill.s{background:var(--red-bg);color:var(--red)}.pill.i{background:var(--amb-bg);color:var(--amb)}
+.card .hd{font-weight:600;margin:8px 0 2px}
+.card p{margin:4px 0;font-size:15px}
+.card ul{margin:6px 0 0;padding-left:18px;font-size:14px;color:var(--mute)}
+.card .src{font-size:12px;color:var(--mute);margin-top:8px}
+.dates{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;margin-top:6px}
+.dates span{background:var(--bg);border-radius:6px;padding:3px 8px;white-space:nowrap}
+#rep{width:100%;min-height:340px;border:1.5px solid var(--line);border-radius:8px;padding:12px;background:var(--bg);font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;resize:vertical}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.btn{height:44px;padding:0 18px;border-radius:8px;border:1.5px solid var(--teal);background:transparent;color:var(--teal);font-weight:700;cursor:pointer}
+.btn.pri{background:var(--teal);color:#fff}
+#cpmsg{font-size:14px;color:var(--teal);align-self:center}
+</style>
+<section class="res">
+  <div class="panel">
+    <h2>Conduta perioperatória</h2>
+    <div id="warns"></div>
+    <div id="out"><p class="empty">Marque ao menos uma medicação para ver a conduta.</p></div>
+  </div>
+  <div class="panel">
+    <h2>Relatório ao anestesista / cirurgião <small>editável</small></h2>
+    <textarea id="rep" spellcheck="false" aria-label="Texto do relatório"></textarea>
+    <div class="btns">
+      <button class="btn pri" id="cp" type="button">Copiar texto</button>
+      <button class="btn hidden" id="regen" type="button">Desfazer edições</button>
+      <span id="cpmsg" role="status"></span>
+    </div>
+    <p class="hint">Texto simples, sem formatação, para colar no portal de receita digital. Revise antes de assinar.</p>
+  </div>
+</section>
+</main>
+
+<style>
+footer{max-width:1280px;margin:0 auto;padding:0 max(4vw,16px) 40px;font-size:13px;color:var(--mute)}
+footer h2{font-size:16px;color:var(--ink);margin:0 0 8px}
+footer ol{padding-left:18px;margin:6px 0 12px}
+</style>
+<footer>
+  <h2>Referências e limites</h2>
+  <ol>
+    <li>Goodman SM et al. 2022 ACR/AAHKS Guideline for the Perioperative Management of Antirheumatic Medication… Elective THA/TKA. Arthritis Rheumatol 2022;74:1464–73 / Arthritis Care Res 2022;74:1399–408.</li>
+    <li>Kerrigan N et al. Joint Guidelines for the Management of Interruption of Biologic Therapies for Elective Surgery (NNUH/JPUH/QEHKL, JCG0030 v5, 2022) — alinhado à BSR 2018.</li>
+    <li>George MD, Baker JF. Perioperative management of immunosuppression in patients with RA. Curr Opin Rheumatol 2019;31:300–6.</li>
+    <li>Mancuso F et al. Perioperative Management of Biologic and Targeted Synthetic DMARDs in Orthopedic Surgery. Microorganisms 2026;14:398.</li>
+    <li>Pontes Filho MAG. Manejo pré-operatório dos agentes imunobiológicos em pacientes reumatológicos. Rev Paul Reumatol 2017;16(1):26–30.</li>
+  </ol>
+  <p>Todas as recomendações da ACR/AAHKS 2022 são condicionais (evidência baixa) e foram construídas para artroplastia de quadril/joelho em adultos; a aplicação a outras cirurgias é extrapolação. Drogas fora da diretriz (sarilumabe, bimequizumabe, risanquizumabe, canaquinumabe, filgotinibe) seguem o princípio de 1 intervalo de dose. Ciclofosfamida e outras drogas não contempladas exigem decisão individual. A ferramenta não substitui o julgamento clínico nem a discussão com a equipe cirúrgica. A senha desta página só bloqueia o acesso casual.</p>
+</footer>
+
+<script>
+{
+const HASH='8d94c5a34d264b871084feba7e5039d8a95b3cb73877f7af0a9c487730cab022';
+const $=s=>document.querySelector(s);
+const gate=$('#gate');
+const unlock=()=>{gate.classList.add('hidden');try{sessionStorage.setItem('periop_ok','1')}catch(e){}};
+try{if(sessionStorage.getItem('periop_ok')==='1')gate.classList.add('hidden')}catch(e){}
+async function hash(t){
+  if(window.crypto&&crypto.subtle){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+  return btoa(t)==='Q1JNUk5CQVNQ'?HASH:'';
+}
+$('#gform').addEventListener('submit',async e=>{e.preventDefault();const v=$('#gpw').value.trim();
+  if(await hash(v)===HASH){unlock()}else{$('#gerr').textContent='Senha incorreta.';$('#gpw').select()}});
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const DZ=[
+ ['ar','Artrite reumatoide'],['aps','Artrite psoriásica'],['epa','Espondiloartrite axial / EA'],['aij','AIJ (adulto)'],
+ ['lesg','LES grave','acometimento de órgão em tratamento'],['lesn','LES não grave','sem manifestação grave em tratamento'],
+ ['out','Outra doença reumática','vasculite, miopatia, ES, Sjögren…']];
+$('#dz').innerHTML=DZ.map(d=>`<label class="chk"><input type="checkbox" name="dz" value="${d[0]}"><span>${d[1]}${d[2]?`<small>${d[2]}</small>`:''}</span></label>`).join('');
+
+const RISK=[
+ ['inf','Infecção grave recorrente ou infecção de prótese prévia'],
+ ['dif','Doença de difícil controle / flares frequentes'],
+ ['est','LES grave estável há mais de 6 meses'],
+ ['dm','Diabetes, obesidade, tabagismo ou DRC'],
+ ['adr','Insuficiência adrenal primária ou doença hipotalâmica'],
+ ['hipo','Hipogamaglobulinemia conhecida']];
+$('#risk').innerHTML=RISK.map(d=>`<label class="chk"><input type="checkbox" name="rk" value="${d[0]}"><span>${d[1]}</span></label>`).join('');
+
+/* ---------- procedimentos ---------- */
+const PORTE={p:'Pequeno porte',m:'Médio porte',g:'Grande porte'};
+const FER=['Sem ferida cirúrgica','Ferida limpa','Ferida limpa-contaminada','Ferida contaminada / potencialmente contaminada'];
+const MODE={
+ min:{rk:1,t:'Risco infeccioso mínimo',x:'Sem ferida aberta relevante: biológicos e iJAK podem ser mantidos (Norfolk 2022).'},
+ peq:{rk:1,t:'Risco infeccioso baixo',x:'Pequeno porte com ferida: suspender biológicos por 1 intervalo de dose e iJAK por 3 dias. Manter é alternativa aceitável em doença de difícil controle (Pontes Filho 2017).'},
+ std:{rk:2,t:'Risco infeccioso intermediário',x:'Médio/grande porte: suspender biológicos por 1 intervalo de dose e iJAK por 3 dias (ACR/AAHKS 2022).'},
+ alto:{rk:3,t:'Risco infeccioso alto',x:'Sítio contaminado, coluna instrumentada, revisão de prótese ou transplante: no mínimo 1 intervalo de dose; considerar ~5 meias-vidas (BSR/Norfolk, SFR).'},
+ urg:{rk:3,t:'Urgência',x:'Sem tempo para suspensão prévia: não adiar a cirurgia pelo imunossupressor; pular as próximas doses e reintroduzir após a cicatrização.'}};
+const N_ODO='Norfolk orienta suspender biológicos antes de extrações dentárias; Pontes Filho classifica a cirurgia odontológica como pequeno porte, em que anti-TNF, abatacepte e tocilizumabe podem ser mantidos.';
+/* [id, grupo, rótulo, porte, ferida 0–3, implante, modo, nota] */
+const SURG=[
+ ['atq','Ortopedia — artroplastias','Artroplastia total de quadril eletiva','m',1,1,'std'],
+ ['atj','Ortopedia — artroplastias','Artroplastia total de joelho eletiva','m',1,1,'std'],
+ ['artbil','Ortopedia — artroplastias','Artroplastia bilateral (quadris ou joelhos)','g',1,1,'std'],
+ ['artms','Ortopedia — artroplastias','Artroplastia de ombro, cotovelo ou metacarpofalângica','m',1,1,'std'],
+ ['arttz','Ortopedia — artroplastias','Artroplastia de tornozelo','g',1,1,'std'],
+ ['rev','Ortopedia — artroplastias','Revisão de prótese','g',1,1,'alto','Revisões têm risco de infecção periprotética de até ~10%, contra 0,3–2% nas artroplastias primárias.'],
+ ['artrosc','Ortopedia — outras','Artroscopia','p',1,0,'peq'],
+ ['carpo','Ortopedia — outras','Túnel do carpo ou tenossinovectomia','p',1,0,'peq'],
+ ['halux','Ortopedia — outras','Artrodese de hálux ou correção de dedo em martelo','p',1,1,'peq'],
+ ['maotend','Ortopedia — outras','Punho/mão com transferências tendíneas','m',1,0,'std'],
+ ['artpe','Ortopedia — outras','Artrodese no pé','m',1,1,'std'],
+ ['artpeenx','Ortopedia — outras','Artrodese no pé com enxerto ósseo','g',1,1,'std'],
+ ['osteo','Ortopedia — outras','Osteossíntese eletiva (placa, parafuso, haste)','m',1,1,'std'],
+ ['coluna','Ortopedia — outras','Cirurgia de coluna (artrodese ou instrumentação)','g',1,1,'alto','Em coluna eletiva, a manutenção de DMARDs associou-se a infecção de sítio cirúrgico em até 26% numa revisão sistemática.'],
+ ['odo0','Odontologia','Limpeza, restauração ou tratamento de canal','p',0,0,'min','Procedimento não cirúrgico: nenhuma das fontes indica suspender imunossupressores.'],
+ ['exo','Odontologia','Extração dentária simples','p',2,0,'peq',N_ODO],
+ ['exo2','Odontologia','Extração de terceiro molar ou múltiplas extrações','p',2,0,'peq',N_ODO],
+ ['perio','Odontologia','Cirurgia periodontal ou gengival','p',2,0,'peq','Deixa tecido de granulação exposto: Norfolk orienta suspender biológicos antes.'],
+ ['impdent','Odontologia','Implante dentário ou enxerto ósseo','p',2,1,'peq','Material implantado em sítio limpo-contaminado: preferir suspender a manter.'],
+ ['endo','Diagnósticos e endoscopia','Endoscopia, colonoscopia ou cistoscopia','p',0,0,'min'],
+ ['bxperc','Diagnósticos e endoscopia','Biópsia percutânea (renal, hepática, linfonodo) ou punch','p',0,0,'min'],
+ ['bxab','Diagnósticos e endoscopia','Biópsia aberta ou exérese de lesão de pele','p',1,0,'peq','Norfolk: suspender antes de biópsias que deixam tecido de granulação aberto.'],
+ ['bxpulm','Diagnósticos e endoscopia','Biópsia pulmonar cirúrgica','m',2,0,'std'],
+ ['cat','Oftalmologia e ORL','Catarata ou vitrectomia','p',1,0,'min','Procedimento praticamente sem sangramento: Norfolk não recomenda suspender biológicos de rotina.'],
+ ['rino','Oftalmologia e ORL','Rinoplastia ou timpanoplastia','p',2,0,'peq'],
+ ['amig','Oftalmologia e ORL','Adenotonsilectomia','m',2,0,'std'],
+ ['hern','Geral, abdominal e pelve','Herniorrafia (com ou sem tela)','m',1,1,'std'],
+ ['colec','Geral, abdominal e pelve','Colecistectomia ou laparoscopia com abertura do trato GI','m',2,0,'alto','Cirurgia do trato GI é o exemplo de alto risco infeccioso do protocolo de Norfolk (washout de 5 meias-vidas).'],
+ ['colo','Geral, abdominal e pelve','Cirurgia colorretal/intestinal ou laparotomia','g',3,0,'alto','Cirurgia do trato GI é o exemplo de alto risco infeccioso do protocolo de Norfolk (washout de 5 meias-vidas).'],
+ ['histe','Geral, abdominal e pelve','Histerectomia','g',2,0,'std'],
+ ['rtu','Geral, abdominal e pelve','Ressecção transuretral de próstata','m',2,0,'std'],
+ ['transp','Geral, abdominal e pelve','Transplante de órgão sólido','g',2,1,'alto'],
+ ['card','Cardiovascular','Cirurgia cardíaca (inclui troca valvar)','g',1,1,'std'],
+ ['vasc','Cardiovascular','Safenectomia ou endarterectomia de carótida','m',1,0,'std'],
+ ['urg','Urgência e outros','Cirurgia de urgência ou trauma (qualquer tipo)','g',1,0,'urg','Não há evidência para o manejo ideal na urgência; o foco é o momento da reintrodução.'],
+ ['out','Urgência e outros','Outro procedimento (classificar abaixo)',null,null,null,'custom']];
+{const gs=[...new Set(SURG.map(s=>s[1]))];
+ $('#surg').innerHTML=gs.map(g=>`<optgroup label="${g}">${SURG.filter(s=>s[1]===g).map(s=>`<option value="${s[0]}">${s[2]}</option>`).join('')}</optgroup>`).join('');}
+function surgery(){
+  const s=SURG.find(x=>x[0]===$('#surg').value);
+  let o={id:s[0],label:s[2],porte:s[3],fer:s[4],imp:s[5],mode:s[6],note:s[7]||''};
+  if(o.mode==='custom'){o.porte=$('#c_porte').value;o.fer=Number($('#c_fer').value);o.imp=Number($('#c_imp').value);
+    o.mode=o.fer===0?'min':o.fer===3?'alto':o.porte==='p'?'peq':'std';o.label=$('#proc').value.trim()||'procedimento cirúrgico';}
+  return o;
+}
+
+/* g: grupo; o: opções de regime [rótulo, intervalo em dias | meses (m)]; t: meia-vida; x: fora da ACR 2022 */
+const W=(l,d)=>({l,d});
+const DR=[
+ {g:'Glicocorticoide',id:'gc',n:'Prednisona (ou equivalente)',dose:true},
+ {g:'DMARDs sintéticos convencionais',id:'mtx',n:'Metotrexato',t:'3–17 h'},
+ {g:'DMARDs sintéticos convencionais',id:'lef',n:'Leflunomida',t:'~2 semanas'},
+ {g:'DMARDs sintéticos convencionais',id:'hcq',n:'Hidroxicloroquina',t:'40–50 dias'},
+ {g:'DMARDs sintéticos convencionais',id:'ssz',n:'Sulfassalazina',t:'~7,6 h'},
+ {g:'DMARDs sintéticos convencionais',id:'apr',n:'Apremilaste'},
+ {g:'Imunossupressores (LES e outros)',id:'mmf',n:'Micofenolato (mofetil ou sódico)'},
+ {g:'Imunossupressores (LES e outros)',id:'aza',n:'Azatioprina'},
+ {g:'Imunossupressores (LES e outros)',id:'csa',n:'Ciclosporina'},
+ {g:'Imunossupressores (LES e outros)',id:'tac',n:'Tacrolimo'},
+ {g:'Imunossupressores (LES e outros)',id:'voc',n:'Voclosporina'},
+ {g:'Anti-TNF',id:'ifx',n:'Infliximabe',t:'8–9,5 dias',o:[W('IV a cada 8 semanas',56),W('IV a cada 6 semanas',42),W('IV a cada 4 semanas',28)]},
+ {g:'Anti-TNF',id:'ada',n:'Adalimumabe',t:'~2 semanas',o:[W('SC a cada 2 semanas',14),W('SC semanal',7)]},
+ {g:'Anti-TNF',id:'eta',n:'Etanercepte',t:'~70 h',o:[W('SC semanal',7)]},
+ {g:'Anti-TNF',id:'cze',n:'Certolizumabe pegol',t:'~14 dias',o:[W('SC a cada 2 semanas',14),W('SC a cada 4 semanas',28)]},
+ {g:'Anti-TNF',id:'gol',n:'Golimumabe',t:'~12 dias',o:[W('SC mensal',28),W('IV a cada 8 semanas',56)]},
+ {g:'Outros biológicos',id:'abt',n:'Abatacepte',t:'8–25 dias',o:[W('IV mensal',28),W('SC semanal',7)]},
+ {g:'Outros biológicos',id:'toc',n:'Tocilizumabe',t:'até 16 dias',il6:1,o:[W('IV a cada 4 semanas',28),W('SC semanal',7),W('SC a cada 2 semanas',14)]},
+ {g:'Outros biológicos',id:'sar',n:'Sarilumabe',t:'~8–10 dias',il6:1,x:1,o:[W('SC a cada 2 semanas',14)]},
+ {g:'Outros biológicos',id:'rtx',n:'Rituximabe',t:'18–22 dias',rtx:1,o:[{l:'ciclo a cada 6 meses',m:6},{l:'ciclo a cada 5 meses',m:5},{l:'ciclo a cada 4 meses',m:4}]},
+ {g:'Outros biológicos',id:'ana',n:'Anacinra',t:'4–6 h',o:[W('SC diária',1)]},
+ {g:'Outros biológicos',id:'can',n:'Canaquinumabe',t:'~26 dias',x:1,o:[W('SC a cada 4 semanas',28),W('SC a cada 8 semanas',56)]},
+ {g:'Outros biológicos',id:'sec',n:'Secuquinumabe',t:'18–46 dias',l17:1,o:[W('SC a cada 4 semanas',28)]},
+ {g:'Outros biológicos',id:'ixe',n:'Ixequizumabe',t:'~13 dias',l17:1,o:[W('SC a cada 4 semanas',28)]},
+ {g:'Outros biológicos',id:'bim',n:'Bimequizumabe',x:1,o:[W('SC a cada 4 semanas',28),W('SC a cada 8 semanas',56)]},
+ {g:'Outros biológicos',id:'ust',n:'Ustequinumabe',t:'~21 dias',o:[W('SC a cada 12 semanas',84),W('SC a cada 8 semanas',56)]},
+ {g:'Outros biológicos',id:'gus',n:'Guselcumabe',o:[W('SC a cada 8 semanas',56),W('SC a cada 4 semanas',28)]},
+ {g:'Outros biológicos',id:'ris',n:'Risanquizumabe',x:1,o:[W('SC a cada 12 semanas',84)]},
+ {g:'Biológicos para LES',id:'bel',n:'Belimumabe',t:'~19 dias',o:[{l:'IV mensal',d:28,iv:1},{l:'SC semanal',d:7}]},
+ {g:'Biológicos para LES',id:'ani',n:'Anifrolumabe',o:[W('IV a cada 4 semanas',28)]},
+ {g:'Inibidores de JAK',id:'tof',n:'Tofacitinibe',t:'~3 h',jak:1},
+ {g:'Inibidores de JAK',id:'bar',n:'Baricitinibe',t:'~12,5 h',jak:1},
+ {g:'Inibidores de JAK',id:'upa',n:'Upadacitinibe',t:'9–14 h',jak:1},
+ {g:'Inibidores de JAK',id:'fil',n:'Filgotinibe',jak:1,x:1}];
+const HL={ifx:9.5,ada:14,eta:4.5,cze:14,gol:14,abt:13,toc:12,rtx:20,ana:0.2,can:26,sec:27,ixe:13,ust:21,bel:19.4};
+DR.forEach(d=>{if(HL[d.id])d.h=HL[d.id]});
+const GROUPS=[...new Set(DR.map(d=>d.g))];
+$('#drugs').innerHTML=GROUPS.map((g,i)=>`<details class="grp" data-g="${i}"${i<2?' open':''}><summary>${g}<span class="n"></span></summary>${
+  DR.filter(d=>d.g===g).map(d=>`<div class="drug"><label class="chk"><input type="checkbox" name="dr" value="${d.id}"><span>${d.n}</span></label>${
+   d.o&&d.o.length>1?`<select id="o_${d.id}" class="hidden" aria-label="Regime de ${d.n}">${d.o.map((o,j)=>`<option value="${j}">${o.l}</option>`).join('')}</select>`:''}${
+   d.dose?`<input id="dose_gc" class="dose hidden" type="number" min="0" step="0.5" inputmode="decimal" placeholder="mg/dia" aria-label="Dose de prednisona em mg/dia">`:''}</div>`).join('')}</details>`).join('');
+
+/* ---------- regras ---------- */
+const SRC_ACR='ACR/AAHKS 2022';
+function rule(d,o,c){
+  const r={st:'m',hd:'',p:[],nt:[],last:null,back:null,src:SRC_ACR};
+  const lesg=c.dz.has('lesg'),lesn=c.dz.has('lesn'),inf=c.rk.has('inf'),dif=c.rk.has('dif');
+  const susp=(hd,last,txt)=>{r.st='s';r.hd=hd;r.last=last;r.back=14;r.p.push(txt);};
+  const urgent=()=>{r.st='i';r.hd='Urgência: não adiar a cirurgia';r.p.push('Pular as próximas doses a partir de agora e reintroduzir após cicatrização da ferida, sem infecção (~14 dias).');r.back=14;r.src='Mancuso 2026';};
+  const notesBio=base=>{
+    if(c.mode==='alto'){const n=d.h?Math.ceil(5*d.h):0;
+      if(n>base){r.nt.push(`Opção conservadora para alto risco: ~5 meias-vidas ≈ ${n} dias entre a última dose e a cirurgia${c.date?` (última dose até ${fmt(add(c.date,-n))})`:''} — BSR/Norfolk; SFR para sítio contaminado.`);
+        r.alt=`Por se tratar de cirurgia de alto risco infeccioso, pode-se considerar intervalo de ~5 meias-vidas (≈ ${n} dias${c.date?`; última dose até ${fmt(add(c.date,-n))}`:''}).`;}
+      else if(!d.h)r.nt.push('Alto risco infeccioso: considerar intervalo maior que 1 ciclo de dose (BSR/Norfolk).');}
+    if(c.mode==='peq'&&d.h&&Math.ceil(3*d.h)>base)r.nt.push(`Norfolk, para procedimentos limpos (ex.: artroscopia), usa washout de ~3 meias-vidas ≈ ${Math.ceil(3*d.h)} dias.`);
+    if(dif)r.nt.push('Doença de difícil controle: manter o biológico é opção aceitável em decisão compartilhada (ACR).');
+    if(inf)r.nt.push('Infecção grave/PJI prévia: pode-se prolongar a suspensão e retardar a reintrodução.');
+    if(d.x)r.nt.push('Droga não incluída na ACR/AAHKS 2022: conduta por analogia ao princípio de 1 intervalo de dose.');
+  };
+  if(d.id==='gc'){
+    const dose=c.gc;
+    r.hd='Manter a dose habitual, inclusive no dia da cirurgia';
+    r.p.push('Não administrar dose suprafisiológica ("dose de estresse") de rotina.');
+    if(dose>20){r.st='i';r.hd='Dose > 20 mg/dia: considerar adiar a cirurgia eletiva';r.p.push('Manter a dose atual se a cirurgia for mantida, sem dose de estresse de rotina.');r.src='ACR/AAHKS 2017 (via George & Baker 2019)';}
+    if(dose>10)r.nt.push('Prednisona > 10 mg/dia nos 3 meses prévios dobra aproximadamente o risco de infecção pós-operatória: reduzir à menor dose possível antes da cirurgia.');
+    else if(dose>0&&dose<5)r.nt.push('Mesmo doses < 5 mg/dia podem prejudicar a cicatrização quando a dose cumulativa é alta.');
+    if(['std','alto','urg'].includes(c.mode)&&c.sp.porte==='g'&&!['atq','atj'].includes(c.sp.id))r.nt.push('A ACR avaliou só artroplastia de quadril/joelho; em cirurgia de grande porte, a indicação de dose de estresse fica a critério da equipe anestésica.');
+    if(c.rk.has('adr'))r.nt.push('Insuficiência adrenal primária ou doença hipotalâmica: exceção — pode precisar de dose suprafisiológica.');
+    if(c.age!==null&&c.age<18||c.dz.has('aij'))r.nt.push('AIJ com corticoide na infância: exceção à regra — avaliar necessidade de dose de estresse.');
+    return r;
+  }
+  if(['mtx','lef','hcq','ssz','apr'].includes(d.id)){
+    r.hd='Manter sem interrupção';
+    if(d.id==='apr')r.nt.push('Mudança da ACR 2022 (antes: suspender). O protocolo de Norfolk ainda sugere parar 2 dias antes.');
+    if(inf)r.nt.push('Infecção grave recorrente ou PJI prévia: o paciente pode optar por suspender antes da cirurgia (ACR).');
+    return r;
+  }
+  if(['mmf','aza','csa','tac','voc'].includes(d.id)){
+    if(lesg||d.id==='voc'&&!lesn){
+      r.hd='Manter no perioperatório, em conjunto com o reumatologista assistente';
+      if(c.rk.has('est')||inf)r.nt.push('LES grave estável há > 6 meses ou infecções graves/recorrentes: pode-se suspender no perioperatório.');
+      if(!lesg)r.nt.push('Voclosporina é indicada para nefrite lúpica (LES grave por definição).');
+      return r;
+    }
+    if(lesn){
+      if(d.id==='voc'){r.st='i';r.hd='Não abordado para LES não grave';r.p.push('Voclosporina é indicada para nefrite lúpica; revisar a classificação de gravidade.');return r;}
+      if(c.mode==='min'){r.hd='Manter';r.p.push('Procedimento sem ferida aberta relevante (extrapolação: a ACR só aborda artroplastias).');return r;}
+      if(c.mode==='urg'){urgent();return r;}
+      susp('Suspender 1 semana antes da cirurgia',7,'Última dose 7 dias antes; flares podem ser tratados no pós-operatório com seguimento próximo.');
+      if(dif)r.nt.push('Flares frequentes ou LES de difícil controle: pode-se manter (ACR).');
+      return r;
+    }
+    r.hd='Manter (fora do LES)';r.src='Norfolk 2022';
+    r.p.push('A ACR/AAHKS só aborda estas drogas no LES; o protocolo de Norfolk não recomenda suspender csDMARDs como ciclosporina e micofenolato.');
+    return r;
+  }
+  if(d.jak){
+    if(c.mode==='min'){r.hd='Pode manter';r.p.push('Procedimento sem ferida aberta relevante. Se optar por suspender, 3 dias bastam.');r.src='Norfolk 2022 (extrapolação)';}
+    else if(c.mode==='urg'){urgent();}
+    else{susp('Suspender 3 dias antes — operar no dia 4',4,'Efeito imunossupressor reverte rapidamente após a interrupção.');}
+    r.nt.push('Recomendação referente a infecção; iJAK aumentam o risco de TEV e eventos cardiovasculares — garantir profilaxia de TEV conforme protocolo.');
+    if(inf)r.nt.push('Infecção grave/PJI prévia: considerar suspensão mais longa.');
+    if(d.x)r.nt.push('Filgotinibe não consta na ACR/AAHKS 2022: conduta por analogia à classe (Norfolk: parar 2 dias antes).');
+    return r;
+  }
+  if(d.rtx){
+    const m=o.m;r.nt.push('Dosar IgG pré-operatória: se < 500 mg/dL, considerar IgIV 400–600 mg/kg antes da cirurgia (Pontes Filho 2017). Depleção B pode persistir por meses.');
+    if(c.rk.has('hipo'))r.nt.push('Hipogamaglobulinemia conhecida: risco infeccioso maior, independente do intervalo.');
+    if(c.mode==='min'){r.hd='Manter o ciclo';r.p.push('Procedimento sem ferida aberta relevante.');r.src='Norfolk 2022';return r;}
+    if(lesg&&c.mode==='urg'){r.hd='Manter o ciclo';r.p.push('Urgência: não adiar a cirurgia; não interromper o tratamento do LES grave.');return r;}
+    if(c.mode==='urg'){urgent();return r;}
+    if(lesg){r.hd=`Manter o ciclo e operar no último mês (mês ${m})`;r.p.push('Evitar interromper o tratamento no LES grave; operar ao final do ciclo, sem atrasar a próxima infusão.');r.last=30*(m-1);
+      if(c.rk.has('est')||inf)r.nt.push('LES estável > 6 meses ou infecções graves prévias: pode-se adiar a próxima infusão.');return r;}
+    susp(`Suspender — operar no mês ${m+1} após a última infusão`,30*m+1,'Adiar o próximo ciclo; a cirurgia fica para depois da data em que ele seria devido.');
+    r.back=14;notesBio(30*m+1);return r;
+  }
+  if(d.id==='bel'&&lesg){r.hd=o.iv?'Manter — operar na semana 4 após a infusão':'Manter (SC) — qualquer momento';if(o.iv)r.last=21;
+    r.p.push('Não interromper no LES grave.');if(c.rk.has('est')||inf)r.nt.push('Paciente estável com infecções prévias: pode-se suspender.');return r;}
+  if(d.id==='ani'&&lesg){r.hd='Manter — operar na semana 4 após a infusão';r.last=21;r.p.push('Revisar com o reumatologista assistente (sem dados perioperatórios; aumenta risco de infecção).');return r;}
+  /* biológico genérico */
+  const days=o.d;
+  if(c.mode==='min'){r.hd='Manter';r.p.push('Procedimento sem ferida aberta relevante: não há indicação rotineira de suspender biológicos.');r.src='Norfolk 2022';return r;}
+  if(c.mode==='urg'){urgent();if(d.il6)r.nt.push('Anti-IL-6 suprime febre, PCR e VHS: infecção pode cursar com marcadores normais — vigilância clínica.');if(inf)r.nt.push('Infecção grave/PJI prévia: considerar retardar a reintrodução.');return r;}
+  if(days===1){susp('Suspender — operar no dia 2 após a última dose',2,'Pular a dose da véspera.');notesBio(2);return r;}
+  const wk=days/7+1;
+  susp(`Suspender — operar na semana ${wk} após a última dose`,days+1,'Pular a próxima dose: operar depois da data em que ela seria devida (fim de 1 intervalo).');
+  if((d.id==='bel'||d.id==='ani')&&!lesn){r.st='i';r.hd=`Individualizar — por analogia, operar na semana ${wk}`;r.p=['Droga indicada para LES; sem LES classificado, aplica-se o princípio de 1 intervalo.'];}
+  if(d.id==='bel')r.nt.push('Pontes Filho (2017) considera desnecessário suspender belimumabe (baixa taxa de IgG < 400 mg/dL nos estudos).');
+  if(d.id==='ani'&&lesn){r.st='i';r.hd=`Não abordado no LES não grave — por analogia, operar na semana ${wk}`;}
+  if(d.il6)r.nt.push('Anti-IL-6 suprime febre, PCR e VHS: infecção pode cursar com marcadores normais — vigilância clínica.');
+  if(d.id==='toc'&&days===7)r.nt.push('BSR/Norfolk preferem 3 semanas para tocilizumabe SC.');
+  if(d.id==='sar')r.nt.push('Norfolk sugere operar na semana 4.');
+  if(d.id==='sec')r.nt.push('Norfolk sugere intervalo maior (12 semanas) pela meia-vida longa.');
+  if(d.id==='ixe')r.nt.push('Norfolk sugere semana 10.');
+  if(d.id==='abt'&&o.d===28)r.nt.push('Abatacepte IV < 2 semanas antes teve taxa numericamente maior de eventos adversos (George 2019).');
+  notesBio(days+1);
+  return r;
+}
+
+/* ---------- datas e linha do tempo ---------- */
+const MES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const num=n=>Number(n).toLocaleString('pt-BR');
+const fmt=dt=>dt.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric'});
+const add=(dt,n)=>{const x=new Date(dt);x.setDate(x.getDate()+n);return x};
+const pos=dd=>dd<=0?72*(1-Math.sqrt(Math.min(-dd,200)/200)):72+Math.min(dd,28)/28*28;
+const TICKS=[[-182,'−6 m'],[-56,'−8 sem',1],[-28,'−4 sem'],[-7,'−1 sem',1],[0,'D0'],[14,'+14 d']];
+
+function ctx(){
+  const a=$('#age').value;const sd=$('#sdate').value;
+  let date=null;if(sd){const [y,m,d]=sd.split('-').map(Number);date=new Date(y,m-1,d)}
+  const sp=surgery();
+  return{age:a===''?null:Number(a),date,sp,mode:sp.mode,proc:$('#proc').value.trim(),
+    dz:new Set([...document.querySelectorAll('input[name=dz]:checked')].map(x=>x.value)),
+    rk:new Set([...document.querySelectorAll('input[name=rk]:checked')].map(x=>x.value)),
+    gc:Number($('#dose_gc').value)||0};
+}
+const STL={m:'MANTER',s:'SUSPENDER',i:'INDIVIDUALIZAR'};
+let edited=false;
+
+function render(){
+  const c=ctx();
+  const sel=[...document.querySelectorAll('input[name=dr]:checked')].map(x=>DR.find(d=>d.id===x.value));
+  DR.forEach(d=>{const s=document.getElementById('o_'+d.id);if(s)s.classList.toggle('hidden',!sel.includes(d))});
+  $('#dose_gc').classList.toggle('hidden',!sel.some(d=>d.id==='gc'));
+  document.querySelectorAll('details.grp').forEach(el=>{const n=el.querySelectorAll('input[name=dr]:checked').length;el.querySelector('.n').textContent=n?n+' marcada'+(n>1?'s':''):''});
+  $('#ndrug').textContent=sel.length?sel.length+' marcada'+(sel.length>1?'s':''):'nenhuma marcada';
+
+  $('#custom').classList.toggle('hidden',$('#surg').value!=='out');
+  const M=MODE[c.mode];
+  $('#surginfo').innerHTML=`<div class="chips"><span class="rk${M.rk}">${M.t}</span><span>${PORTE[c.sp.porte]}</span><span>${FER[c.sp.fer]}</span><span>${c.sp.imp?'Com implante':'Sem implante'}</span></div><p class="sexp">${esc(M.x)}</p>${c.sp.note?`<p class="sexp" style="margin-top:6px">${esc(c.sp.note)}</p>`:''}${c.sp.imp&&c.mode!=='min'?'<p class="sexp" style="margin-top:6px">Implante: infecções podem ser tardias e de baixo grau (biofilme), com poucos sinais inflamatórios — vigilância prolongada.</p>':''}`;
+  const w=[];
+  if(c.age!==null&&c.age<18)w.push('Menor de 18 anos: a ACR/AAHKS 2022 aplica-se a adultos. O protocolo de Norfolk usa os mesmos intervalos para biológicos em crianças — discutir com a reumatologia pediátrica.');
+  if(c.age!==null&&c.age>65)w.push('Idade > 65 anos: fator de risco para infecção de sítio cirúrgico e de prótese.');
+  if(c.dz.has('lesg')&&c.dz.has('lesn'))w.push('LES grave e não grave marcados: a conduta seguirá LES grave.');
+  if(c.dz.has('out'))w.push('Doença fora do escopo da diretriz: condutas extrapoladas dos princípios para artrite inflamatória/LES.');
+  if(!['atq','atj'].includes(c.sp.id))w.push('A ACR/AAHKS 2022 foi elaborada para artroplastia de quadril/joelho; para este procedimento a conduta é extrapolada.');
+  if(c.rk.has('dm'))w.push('Comorbidades (diabetes, obesidade, tabagismo, DRC) aumentam o risco de infecção: favorecem suspensão e otimização pré-operatória.');
+  if(c.dz.has('lesn')&&c.dz.has('lesg'))c.dz.delete('lesn');
+  $('#warns').innerHTML=w.map(x=>`<div class="warn">${esc(x)}</div>`).join('');
+
+  if(!sel.length){$('#out').innerHTML='<p class="empty">Marque ao menos uma medicação para ver a conduta.</p>';if(!edited)$('#rep').value='';return}
+  const items=sel.map(d=>{const s=document.getElementById('o_'+d.id);const o=d.o?d.o[s?Number(s.value):0]:null;return{d,o,r:rule(d,o,c)}});
+
+  const tl=`<div class="tl"><div class="axis">${TICKS.map(t=>`<span class="${t[0]===0?'d0':''}${t[2]?' opt':''}" style="left:${pos(t[0])}%">${t[1]}</span>`).join('')}</div>${
+    items.map(({d,r})=>{
+      let bars='';
+      if(r.st==='s'&&r.last!==null){const L=pos(-r.last),B=pos(r.back||14);
+        bars=`<i class="use" style="left:0;width:${L}%"></i><i class="gap" style="left:${L}%;width:${B-L}%"></i><i class="back" style="left:${B}%;width:${100-B}%"></i>`;}
+      else if(r.back&&r.last===null){const B=pos(r.back);bars=`<i class="use amb" style="left:0;width:72%"></i><i class="gap" style="left:72%;width:${B-72}%"></i><i class="back" style="left:${B}%;width:${100-B}%"></i>`;}
+      else{bars=`<i class="use${r.st==='i'?' amb':''}" style="left:0;width:100%"></i>`;if(r.last!==null)bars+=`<i class="dot" style="left:${pos(-r.last)}%"></i>`;}
+      return `<div class="tr"><b title="${esc(d.n)}">${esc(d.n.split(' (')[0])}</b><div class="track">${bars}<span class="d0line" style="left:72%"></span></div></div>`}).join('')}
+    <div class="legend"><span><i style="background:var(--teal)"></i>em uso</span><span><i style="background:repeating-linear-gradient(135deg,var(--red-bg) 0 4px,var(--red) 4px 6px)"></i>suspenso</span><span><i style="background:var(--teal);opacity:.45"></i>reintrodução (~14 d, se ferida ok)</span><span><i style="background:var(--amb)"></i>individualizar</span></div></div>`;
+
+  const cards=items.map(({d,o,r})=>{
+    const dt=[];
+    if(c.date&&r.last!==null)dt.push(`<span>${r.st==='s'?'Última dose até':'Última dose por volta de'}: <b>${fmt(add(c.date,-r.last))}</b></span>`);
+    if(c.date&&r.st==='s')dt.push(`<span>Reintroduzir a partir de ~<b>${fmt(add(c.date,14))}</b></span>`);
+    return `<div class="card"><h3><span class="pill ${r.st}">${STL[r.st]}</span>${esc(d.n)}${o?`<span class="rg">${esc(o.l)}</span>`:''}${d.id==='gc'&&c.gc?`<span class="rg">${num(c.gc)} mg/dia</span>`:''}</h3>
+      <p class="hd">${esc(r.hd)}</p>${r.p.map(x=>`<p>${esc(x)}</p>`).join('')}
+      ${r.st==='s'?'<p>Reintroduzir quando a ferida estiver cicatrizando, sem pontos/grampos, sem edema, eritema ou secreção significativos e sem infecção (tipicamente ~14 dias).</p>':''}
+      ${dt.length?`<div class="dates">${dt.join('')}</div>`:''}
+      ${r.nt.length?`<ul>${r.nt.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
+      <div class="src">Fonte: ${esc(r.src)}${d.t?` · t½ ${esc(d.t)}`:''}</div></div>`}).join('');
+  $('#out').innerHTML=tl+cards;
+  if(!edited)$('#rep').value=report(c,items);
+}
+
+function report(c,items){
+  const dzl=DZ.filter(x=>c.dz.has(x[0])).map(x=>x[0]==='out'?'outra doença reumática autoimune':x[0]==='aij'?'artrite idiopática juvenil':/^[A-Z][a-z]/.test(x[1])?x[1][0].toLowerCase()+x[1].slice(1):x[1]);
+  const dz=dzl.length>1?dzl.slice(0,-1).join(', ')+' e '+dzl[dzl.length-1]:dzl.join('');
+  const proc=c.proc||c.sp.label.charAt(0).toLowerCase()+c.sp.label.slice(1);
+  const hoje=new Date();
+  const L=[];
+  L.push('RELATÓRIO MÉDICO — MANEJO PERIOPERATÓRIO DE IMUNOSSUPRESSORES','');
+  L.push('Ao(À) colega anestesiologista e cirurgião(ã),','');
+  L.push(`Paciente${c.age!==null?` de ${c.age} anos`:''}${dz?`, em acompanhamento reumatológico por ${dz}`:', em acompanhamento reumatológico'}, com indicação de ${proc}${c.date?` (data prevista: ${fmt(c.date)})`:''}. Classificação do procedimento: ${PORTE[c.sp.porte].toLowerCase()}, ${FER[c.sp.fer].toLowerCase()}, ${c.sp.imp?'com':'sem'} implante — ${MODE[c.mode].t.toLowerCase()}.`,'','Seguem as orientações para as medicações imunossupressoras em uso:','');
+  items.forEach(({d,o,r})=>{
+    const h=r.hd.replace(/^(Manter|Suspender|Pode manter|Individualizar)\s*/,'');
+    const act=h===r.hd?`${STL[r.st]}: ${r.hd}`:`${STL[r.st]}${h?' '+h:''}`;
+    let t=`- ${d.n}${d.id==='gc'&&c.gc?` ${num(c.gc)} mg/dia`:''}${o?` (${o.l})`:''}: ${act}.`;
+    if(r.p.length)t+=' '+r.p.join(' ');
+    if(c.date&&r.last!==null)t+=` ${r.st==='s'?'Última dose até':'Última dose por volta de'} ${fmt(add(c.date,-r.last))}.`;
+    if(r.st==='s')t+=` Reintroduzir após cicatrização adequada da ferida, retirada de pontos/grampos e ausência de sinais de infecção (tipicamente ~14 dias${c.date?`, a partir de ${fmt(add(c.date,14))}`:''}).`;
+    if(r.alt)t+=' '+r.alt;
+    L.push(t.replace(/\.\./g,'.'));
+  });
+  const ob=[];
+  if(c.mode==='urg')ob.push('Cirurgia de urgência: o procedimento não deve ser adiado em função dos imunossupressores; a atenção se volta à reintrodução após a cicatrização.');
+  if(c.sp.imp&&c.mode!=='min')ob.push('Procedimento com implante: infecções podem ser tardias, de baixo grau e com poucos sinais inflamatórios.');
+  if(items.some(x=>x.d.id==='gc'))ob.push('Não há indicação de dose suprafisiológica de corticoide ("dose de estresse") de rotina; manter a dose habitual no dia da cirurgia'+(c.rk.has('adr')?', exceto pela insuficiência adrenal/hipotalâmica do paciente, que pode exigir suplementação.':', salvo instabilidade hemodinâmica.'));
+  if(items.some(x=>x.d.jak))ob.push('Inibidores de JAK associam-se a maior risco de tromboembolismo venoso: recomenda-se profilaxia de TEV conforme protocolo institucional.');
+  if(items.some(x=>x.d.il6))ob.push('Bloqueadores de IL-6 podem suprimir febre, PCR e VHS; infecções podem cursar com marcadores normais.');
+  if(items.some(x=>x.d.rtx))ob.push('Uso de rituximabe: solicitar IgG pré-operatória; se < 500 mg/dL, considerar reposição de imunoglobulina antes do procedimento.');
+  if(c.rk.has('inf'))ob.push('Antecedente de infecção grave/infecção de prótese: risco infeccioso aumentado; a reintrodução pode ser postergada.');
+  if(c.gc>10)ob.push(`Corticoide em dose de ${num(c.gc)} mg/dia aumenta o risco infeccioso pós-operatório.`);
+  if(items.some(x=>x.r.st==='s'))ob.push('Em caso de atividade da doença no pós-operatório, contatar a reumatologia antes de iniciar corticoide em dose alta.');
+  if(ob.length){L.push('','Observações:');ob.forEach(x=>L.push('- '+x))}
+  L.push('','Orientações baseadas na diretriz ACR/AAHKS 2022 para manejo perioperatório de medicações antirreumáticas (Goodman et al., Arthritis Rheumatol 2022), cujas recomendações são condicionais e devem ser individualizadas em decisão compartilhada entre reumatologia, cirurgia e anestesia.','');
+  L.push('Coloco-me à disposição para discussão do caso.','');
+  L.push(`São Paulo, ${hoje.getDate()} de ${MES[hoje.getMonth()]} de ${hoje.getFullYear()}.`);
+  return L.join('\n');
+}
+
+document.querySelector('main').addEventListener('input',e=>{if(e.target.id!=='rep')render()});
+document.querySelector('main').addEventListener('change',e=>{if(e.target.id!=='rep')render()});
+$('#rep').addEventListener('input',()=>{edited=true;$('#regen').classList.remove('hidden')});
+$('#regen').addEventListener('click',()=>{edited=false;$('#regen').classList.add('hidden');render()});
+$('#cp').addEventListener('click',async()=>{
+  const ta=$('#rep');const msg=$('#cpmsg');
+  try{await navigator.clipboard.writeText(ta.value);msg.textContent='Copiado.'}
+  catch(e){ta.focus();ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}msg.textContent=ok?'Copiado.':'Texto selecionado — use Ctrl+C / Copiar.'}
+  setTimeout(()=>msg.textContent='',3000);
+});
+render();
+}
+</script>
+</body>
+</html>
